@@ -1,0 +1,69 @@
+name: WordLock
+options:
+  bundleIdPrefix: com.wordlock
+  deploymentTarget:
+    iOS: "17.0"
+  defaultConfig: Release
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    GENERATE_INFOPLIST_FILE: NO
+
+targets:
+  WordLock:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: WordLock
+      - path: Shared/Models
+      - path: Shared/Services
+      - path: Shared/Intents
+      - path: Shared/Resources/words.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wordlock.app
+        INFOPLIST_FILE: WordLock/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WordLock/WordLock.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    dependencies:
+      - target: WordLockWidget
+        embed: true
+
+  WordLockWidget:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: WordLockWidget
+      - path: Shared/Models
+      - path: Shared/Services
+      - path: Shared/Intents
+      - path: Shared/Resources/words.json
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wordlock.app.WordLockWidget
+        INFOPLIST_FILE: WordLockWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WordLockWidget/WordLockWidget.entitlements
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1"
+
+schemes:
+  WordLock:
+    build:
+      targets:
+        WordLock: all
+        WordLockWidget: all
+    run:
+      config: Debug
+    archive:
+      config: Release
